@@ -44,12 +44,9 @@
   .page{display:none;animation:fadeIn .25s ease;}
   .page.active{display:block;}
   @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-
-  /* PAGE HEADER com botão */
   .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;}
   .page-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:.75rem;}
   .page-title::before{content:'';display:block;width:6px;height:1.8rem;background:var(--accent);border-radius:2px;}
-
   .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;}
   .card h3{font-family:'Barlow Condensed',sans-serif;font-size:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
@@ -108,11 +105,6 @@
   .divider{border:none;border-top:1px solid var(--border);margin:.85rem 0;}
   .alert-banner{background:rgba(224,62,62,.1);border:1px solid rgba(224,62,62,.3);border-radius:var(--radius);padding:.7rem 1rem;margin-bottom:1rem;font-size:.86rem;color:var(--danger);}
   .venc-banner{background:rgba(232,160,0,.1);border:1px solid rgba(232,160,0,.3);border-radius:var(--radius);padding:.7rem 1rem;margin-bottom:1rem;font-size:.86rem;color:var(--accent);text-align:center;}
-  /* Status OS colors */
-  .status-aberto{color:#9999ff;}
-  .status-andamento{color:#4da6ff;}
-  .status-concluido{color:var(--success);}
-  .status-cancelado{color:var(--danger);}
   .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
   @media(max-width:500px){.spec-grid{grid-template-columns:1fr;}}
   .print-area{display:none;}
@@ -126,7 +118,6 @@
   <div style="color:var(--text-muted);font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;margin-top:.5rem">CARREGANDO...</div>
 </div>
 
-<!-- LOGIN -->
 <div id="tela-login">
   <div class="login-box">
     <div class="login-logo">AUTO<span>MEC</span></div>
@@ -152,7 +143,6 @@
   </div>
 </div>
 
-<!-- ADMIN -->
 <div id="tela-admin">
   <div class="admin-header">
     <div class="admin-logo">AUTO<span>MEC</span></div>
@@ -177,7 +167,6 @@
   </div>
 </div>
 
-<!-- MODAL VENCIMENTO -->
 <div class="modal-bg" id="modal-venc">
   <div class="modal">
     <h2>Definir Vencimento</h2>
@@ -194,7 +183,6 @@
   </div>
 </div>
 
-<!-- APP -->
 <div id="tela-app">
   <header>
     <div class="logo">AUTO<span>MEC</span></div>
@@ -210,8 +198,6 @@
     <button class="btn-logout" onclick="logout()">Sair</button>
   </header>
   <main>
-
-    <!-- DASHBOARD -->
     <div id="page-dashboard" class="page active">
       <div id="venc-aviso"></div>
       <div class="page-header"><div class="page-title">Painel</div></div>
@@ -222,14 +208,11 @@
         <div class="card"><h3>Peças com estoque baixo</h3><div id="dash-estoque"></div></div>
       </div>
     </div>
-
-    <!-- OS -->
     <div id="page-os" class="page">
       <div class="page-header">
         <div class="page-title">Ordens de Serviço</div>
         <button class="btn btn-primary btn-sm" onclick="abrirModalOS()">+ Nova OS</button>
       </div>
-      <!-- Filtros -->
       <div class="card" style="padding:1rem">
         <div class="search-bar" style="margin-bottom:0">
           <input id="busca-os" placeholder="Buscar por nº, cliente, veículo…" oninput="renderOS()">
@@ -249,8 +232,6 @@
         </table></div>
       </div>
     </div>
-
-    <!-- CLIENTES -->
     <div id="page-clientes" class="page">
       <div class="page-header">
         <div class="page-title">Clientes</div>
@@ -268,8 +249,6 @@
         </table></div>
       </div>
     </div>
-
-    <!-- VEÍCULOS -->
     <div id="page-veiculos" class="page">
       <div class="page-header">
         <div class="page-title">Veículos</div>
@@ -287,8 +266,6 @@
         </table></div>
       </div>
     </div>
-
-    <!-- ESTOQUE -->
     <div id="page-estoque" class="page">
       <div class="page-header">
         <div class="page-title">Estoque</div>
@@ -310,8 +287,6 @@
         </table></div>
       </div>
     </div>
-
-    <!-- HISTÓRICO -->
     <div id="page-historico" class="page">
       <div class="page-header"><div class="page-title">Histórico</div></div>
       <div class="card" style="padding:1rem">
@@ -332,11 +307,9 @@
         </table></div>
       </div>
     </div>
-
   </main>
 </div>
 
-<!-- MODAL NOVA OS -->
 <div class="modal-bg" id="modal-os">
   <div class="modal">
     <h2 id="modal-os-titulo">Nova Ordem de Serviço</h2>
@@ -373,7 +346,6 @@
   </div>
 </div>
 
-<!-- MODAL VER OS -->
 <div class="modal-bg" id="modal-ver-os">
   <div class="modal">
     <h2>Detalhes da OS</h2>
@@ -386,7 +358,6 @@
   </div>
 </div>
 
-<!-- MODAL CLIENTE -->
 <div class="modal-bg" id="modal-cliente">
   <div class="modal">
     <h2 id="modal-cliente-titulo">Novo Cliente</h2>
@@ -405,7 +376,6 @@
   </div>
 </div>
 
-<!-- MODAL VEÍCULO -->
 <div class="modal-bg" id="modal-veiculo">
   <div class="modal">
     <h2 id="modal-veiculo-titulo">Novo Veículo</h2>
@@ -425,7 +395,6 @@
   </div>
 </div>
 
-<!-- MODAL PEÇA -->
 <div class="modal-bg" id="modal-peca">
   <div class="modal">
     <h2 id="modal-peca-titulo">Nova Peça</h2>
@@ -455,7 +424,6 @@
   </div>
 </div>
 
-<!-- MODAL AJUSTE ESTOQUE -->
 <div class="modal-bg" id="modal-ajuste">
   <div class="modal">
     <h2>Ajustar Estoque</h2>
@@ -476,7 +444,6 @@
   </div>
 </div>
 
-<!-- MODAL VER PEÇA -->
 <div class="modal-bg" id="modal-ver-peca">
   <div class="modal"><div id="modal-peca-conteudo"></div>
     <div class="btn-row">
@@ -491,7 +458,6 @@
 
 <script>
 const FB='https://automec-f4702-default-rtdb.firebaseio.com';
-const ADMIN_USER='adm', ADMIN_SENHA='automec2025';
 
 async function fbGet(p){const r=await fetch(`${FB}/${p}.json`);return r.json();}
 async function fbSet(p,d){await fetch(`${FB}/${p}.json`,{method:'PUT',body:JSON.stringify(d)});}
@@ -513,7 +479,10 @@ const fecharModal=id=>document.getElementById(id).classList.remove('open');
 const abrirModal=id=>document.getElementById(id).classList.add('open');
 
 function showTela(t){
-  ['loading','login','admin','app'].forEach(n=>document.getElementById('tela-'+n).style.display='none');
+  ['loading','login','admin','app'].forEach(n=>{
+    const el=document.getElementById('tela-'+n);
+    el.style.display='none';
+  });
   document.getElementById('tela-'+t).style.display='flex';
 }
 
@@ -530,7 +499,6 @@ async function carregarTudo(){
   ordens=o?Object.values(o):[];
 }
 
-// ── AUTH ──
 function switchTab(t){
   document.getElementById('tab-entrar').style.display=t==='entrar'?'block':'none';
   document.getElementById('tab-cadastrar').style.display=t==='cadastrar'?'block':'none';
@@ -545,12 +513,14 @@ async function fazerLogin(){
   const user=document.getElementById('l-user').value.trim().toLowerCase();
   const senha=document.getElementById('l-senha').value;
   if(!user||!senha){mostrarErro('Preencha usuário e senha.');return;}
-  if(user===ADMIN_USER&&senha===ADMIN_SENHA){
-    oficina={user:'adm',nome:'Administrador',key:'adm'};
-    showTela('loading');await renderAdmin();showTela('admin');return;
-  }
   showTela('loading');
   try{
+    // Busca credenciais admin do Firebase — não ficam expostas no código
+    const adminCfg=await fbGet('config/admin');
+    if(adminCfg&&user===adminCfg.user&&senha===adminCfg.senha){
+      oficina={user:'adm',nome:'Administrador',key:'adm'};
+      await renderAdmin();showTela('admin');return;
+    }
     const conta=await fbGet(`contas/${user}`);
     if(!conta){showTela('login');mostrarErro('Usuário não encontrado.');return;}
     if(conta.senha!==btoa(senha)){showTela('login');mostrarErro('Senha incorreta.');return;}
@@ -574,7 +544,8 @@ async function cadastrarOficina(){
   if(senha.length<4){mostrarErro('Senha com ao menos 4 caracteres.');return;}
   if(senha!==senha2){mostrarErro('Senhas não coincidem.');return;}
   if(!/^[a-z0-9_]+$/.test(user)){mostrarErro('Usuário: apenas letras minúsculas, números e _ (sem espaços)');return;}
-  if(user===ADMIN_USER){mostrarErro('Usuário não permitido.');return;}
+  const adminCfg=await fbGet('config/admin');
+  if(adminCfg&&user===adminCfg.user){mostrarErro('Usuário não permitido.');return;}
   showTela('loading');
   try{
     const existe=await fbGet(`contas/${user}`);
@@ -595,11 +566,10 @@ function logout(){
   showTela('login');switchTab('entrar');
 }
 
-// ── ADMIN ──
 let todasContas=[];
 async function renderAdmin(){
   const data=await fbGet('contas');
-  todasContas=data?Object.entries(data).filter(([u])=>u!==ADMIN_USER).map(([user,v])=>({user,...v})):[];
+  todasContas=data?Object.entries(data).map(([user,v])=>({user,...v})):[];
   _renderAdmin();
 }
 function _renderAdmin(){
@@ -664,7 +634,6 @@ async function toggleBloquear(user,novoStatus){
   _renderAdmin();
 }
 
-// ── NAV ──
 function goPage(p){
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
@@ -695,7 +664,6 @@ function mostrarAvisoVenc(){
     :`<div class="venc-banner">⏰ Assinatura vence em <strong>${diff} dia${diff!==1?'s':''}</strong> (${fmtData(oficina.vencimento)}). Renove!</div>`;
 }
 
-// ── CLIENTES ──
 function abrirModalCliente(id){
   document.getElementById('modal-cliente-titulo').textContent=id?'Editar Cliente':'Novo Cliente';
   if(id){
@@ -742,7 +710,6 @@ async function excluirCliente(id){
   toast('Removido.','var(--danger)');renderClientes();
 }
 
-// ── VEÍCULOS ──
 function fillSel(selId,val=''){
   const s=document.getElementById(selId);
   s.innerHTML='<option value="">Selecione…</option>'+clientes.map(c=>`<option value="${c.id}"${c.id===val?' selected':''}>${c.nome}</option>`).join('');
@@ -794,7 +761,6 @@ async function excluirVeiculo(id){
   veiculos=veiculos.filter(v=>v.id!==id);toast('Removido.','var(--danger)');renderVeiculos();
 }
 
-// ── ESTOQUE ──
 const sp=p=>{if(p.qtd===0)return['out','Zerado'];if(p.qtd<p.min)return['low','Baixo'];return['ok','OK'];};
 
 function abrirModalPeca(id){
@@ -905,7 +871,6 @@ async function excluirPeca(id){
   toast('Removido.','var(--danger)');renderEstoque();verificarAlertas();
 }
 
-// ── OS ──
 const OS_STATUS={
   aberto:{label:'Aberto',badge:'badge-aberto'},
   andamento:{label:'Em Andamento',badge:'badge-andamento'},
@@ -980,16 +945,12 @@ async function salvarOS(){
   const status=document.getElementById('os-status').value;
   const editId=document.getElementById('os-edit-id').value;
   const cl=clientes.find(c=>c.id===clienteId);
-
   if(editId){
-    // Editando OS existente
     const old=ordens.find(x=>x.id===editId);
-    // Reverter peças antigas no estoque
     for(const op of (old.pecas||[])){
       const p=estoque.find(x=>x.id===op.pecaId);
       if(p){await fbPatch(`${BASE()}/estoque/${p.id}`,{qtd:p.qtd+op.qty});p.qtd+=op.qty;}
     }
-    // Baixar novas peças
     for(const op of osPecasTemp){
       const p=estoque.find(x=>x.id===op.pecaId);
       if(p){
@@ -1115,7 +1076,6 @@ function imprimirOS(){
   window.print();
 }
 
-// ── HISTÓRICO ──
 function fillHistFiltros(){
   const sel=document.getElementById('hist-cliente');const val=sel.value;
   sel.innerHTML='<option value="">Todos os clientes</option>'+
@@ -1147,7 +1107,6 @@ function renderHistorico(){
   </tr>`).join('');
 }
 
-// ── DASHBOARD ──
 function renderDashboard(){
   const abertas=ordens.filter(o=>o.status==='aberto'||o.status==='andamento').length;
   const baixas=estoque.filter(p=>{const[s]=sp(p);return s!=='ok';});
